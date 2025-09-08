@@ -379,6 +379,10 @@ func (c *QuicTransport) streamDialer() {
 		c.logger.Debug("UDP over QUIC not yet implemented")
 		stream.Close()
 
+	case utils.SG_KCP:
+		
+		c.localDialer(stream, resolvedAddr, port)
+
 	default:
 		c.logger.Error("undefined transport. close the connection.")
 		stream.Close()

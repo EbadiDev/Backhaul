@@ -12,6 +12,7 @@ const (
 	WSSMUX TransportType = "wssmux"
 	UDP    TransportType = "udp"
 	QUIC   TransportType = "quic"
+	KCP    TransportType = "kcp"
 )
 
 // ServerConfig represents the configuration for the server.
@@ -43,6 +44,19 @@ type ServerConfig struct {
 	SO_RCVBUF        int           `toml:"so_rcvbuf"`
 	SO_SNDBUF        int           `toml:"so_sndbuf"`
 	ProxyProtocol    bool          `toml:"proxy_protocol"`
+	// KCP specific configuration
+	KcpToken         string `toml:"kcp_token"`
+	KcpDataShards    int    `toml:"kcp_data_shards"`
+	KcpParityShards  int    `toml:"kcp_parity_shards"`
+	KcpCrypt         string `toml:"kcp_crypt"`
+	KcpMode          string `toml:"kcp_mode"`
+	KcpMTU           int    `toml:"kcp_mtu"`
+	KcpSndWnd        int    `toml:"kcp_snd_wnd"`
+	KcpRcvWnd        int    `toml:"kcp_rcv_wnd"`
+	KcpNoDelay       int    `toml:"kcp_nodelay"`
+	KcpInterval      int    `toml:"kcp_interval"`
+	KcpResend        int    `toml:"kcp_resend"`
+	KcpNoCongestion  int    `toml:"kcp_no_congestion"`
 }
 
 // ClientConfig represents the configuration for the client.
@@ -71,6 +85,19 @@ type ClientConfig struct {
 	MSS              int           `toml:"mss"`
 	SO_RCVBUF        int           `toml:"so_rcvbuf"`
 	SO_SNDBUF        int           `toml:"so_sndbuf"`
+	// KCP specific configuration
+	KcpToken         string `toml:"kcp_token"`
+	KcpDataShards    int    `toml:"kcp_data_shards"`
+	KcpParityShards  int    `toml:"kcp_parity_shards"`
+	KcpCrypt         string `toml:"kcp_crypt"`
+	KcpMode          string `toml:"kcp_mode"`
+	KcpMTU           int    `toml:"kcp_mtu"`
+	KcpSndWnd        int    `toml:"kcp_snd_wnd"`
+	KcpRcvWnd        int    `toml:"kcp_rcv_wnd"`
+	KcpNoDelay       int    `toml:"kcp_nodelay"`
+	KcpInterval      int    `toml:"kcp_interval"`
+	KcpResend        int    `toml:"kcp_resend"`
+	KcpNoCongestion  int    `toml:"kcp_no_congestion"`
 }
 
 // Config represents the complete configuration, including both server and client settings.

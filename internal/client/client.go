@@ -163,6 +163,34 @@ func (c *Client) Start() {
 		quicClient := transport.NewQUICClient(c.ctx, quicConfig, c.logger)
 		go quicClient.Start()
 
+	case config.KCP:
+		kcpConfig := &transport.KcpConfig{
+			RemoteAddr:     c.config.RemoteAddr,
+			RetryInterval:  time.Duration(c.config.RetryInterval) * time.Second,
+			DialTimeOut:    time.Duration(c.config.DialTimeout) * time.Second,
+			ConnPoolSize:   c.config.ConnectionPool,
+			Token:          c.config.Token,
+			KcpToken:       c.config.KcpToken,
+			Sniffer:        c.config.Sniffer,
+			WebPort:        c.config.WebPort,
+			SnifferLog:     c.config.SnifferLog,
+			AggressivePool: c.config.AggressivePool,
+			// KCP parameters from configuration
+			DataShards:    c.config.KcpDataShards,
+			ParityShards:  c.config.KcpParityShards,
+			Crypt:         c.config.KcpCrypt,
+			Mode:          c.config.KcpMode,
+			MTU:           c.config.KcpMTU,
+			SndWnd:        c.config.KcpSndWnd,
+			RcvWnd:        c.config.KcpRcvWnd,
+			NoDelay:       c.config.KcpNoDelay,
+			Interval:      c.config.KcpInterval,
+			Resend:        c.config.KcpResend,
+			NoCongestion:  c.config.KcpNoCongestion,
+		}
+		kcpClient := transport.NewKCPClient(c.ctx, kcpConfig, c.logger)
+		go kcpClient.Start()
+
 	default:
 		c.logger.Fatal("invalid transport type: ", c.config.Transport)
 	}

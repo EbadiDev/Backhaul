@@ -362,6 +362,10 @@ func (c *TcpTransport) tunnelDialer() {
 	case utils.SG_UDP:
 		UDPDialer(tcpConn, resolvedAddr, c.logger, c.usageMonitor, port, c.config.Sniffer)
 
+	case utils.SG_KCP:
+		// KCP transport over TCP tunnel (not typical, but handling it)
+		c.localDialer(tcpConn, resolvedAddr, port)
+
 	default:
 		c.logger.Error("undefined transport. close the connection.")
 		tcpConn.Close()

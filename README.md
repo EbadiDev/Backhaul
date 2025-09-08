@@ -15,6 +15,7 @@ Welcome to the **`Backhaul`** project! This project provides a high-performance 
       - [TCP Configuration](#tcp-configuration)
       - [TCP Multiplexing Configuration](#tcp-multiplexing-configuration)
       - [UDP Configuration](#udp-configuration)
+      - [KCP Configuration](#kcp-configuration)
       - [QUIC Configuration](#quic-configuration)
       - [WebSocket Configuration](#websocket-configuration)
       - [Secure WebSocket Configuration](#secure-websocket-configuration)
@@ -37,7 +38,7 @@ This project offers a robust reverse tunneling solution to overcome NAT and fire
 ## Features
 
 * **High Performance**: Optimized for handling massive concurrent connections efficiently.
-* **Protocol Flexibility**: Supports TCP, UDP, QUIC, WebSocket (WS), and Secure WebSocket (WSS) transports.
+* **Protocol Flexibility**: Supports TCP, UDP, KCP, QUIC, WebSocket (WS), and Secure WebSocket (WSS) transports.
 * **UDP over TCP**: Implements UDP traffic encapsulation and forwarding over a TCP connection for reliable delivery with built-in congestion control.
 * **Multiplexing**: Enables multiple connections over a single transport with SMUX.
 * **NAT & Firewall Bypass**: Overcomes restrictions with reverse tunneling.
@@ -297,6 +298,82 @@ To start using the solution, you'll need to configure both server and client com
    web_port = 2060 
    sniffer_log = "/root/backhaul.json"
    log_level = "info"
+
+   ```
+   
+#### KCP Configuration
+* **Server**:
+
+   ```toml
+   [server]
+   bind_addr = "0.0.0.0:3080"
+   transport = "kcp"
+   token = "12345678901234567890123456789012"
+   # KCP encryption token (separate from auth token for security)
+   # Generate with: head -c 32 /dev/urandom | base64 | head -c 32  
+   kcp_token = "kcp_encrypt_key_32_bytes_for_aes!"
+   heartbeat = 30 
+   channel_size = 2048
+   sniffer = false 
+   web_port = 2060
+   sniffer_log = "/root/backhaul.json"
+   log_level = "info"
+   ports = ["80", "443", "8080=127.0.0.1:9090"]
+
+   # KCP Transport Parameters
+   kcp_data_shards = 10      # FEC data shards (0 to disable FEC)
+   kcp_parity_shards = 3     # FEC parity shards
+   kcp_crypt = "aes"         # Encryption: aes, tea, xor, none
+   kcp_mode = "fast"         # Mode: fast, normal, manual
+   kcp_mtu = 1350           # Maximum transmission unit
+   kcp_snd_wnd = 1024       # Send window size
+   kcp_rcv_wnd = 1024       # Receive window size
+   kcp_nodelay = 1          # NoDelay mode: 0=disable, 1=enable
+   kcp_interval = 10        # Update interval in milliseconds
+   kcp_resend = 2           # Fast resend mode
+   kcp_no_congestion = 1    # Disable congestion control: 0=enable, 1=disable
+   ```
+
+* **Client**:
+
+   ```toml
+   [client]
+   remote_addr = "your-server.com:3080"
+   transport = "kcp"
+   token = "12345678901234567890123456789012"
+   # KCP encryption token (must match server kcp_token)
+   # Generate with: head -c 32 /dev/urandom | base64 | head -c 32
+   kcp_token = "kcp_encrypt_key_32_bytes_for_aes!"
+   connection_pool = 8
+   aggressive_pool = false
+   retry_interval = 3
+   dial_timeout = 10
+   sniffer = false
+   web_port = 2060 
+   sniffer_log = "/root/backhaul.json"
+   log_level = "info"
+
+   # KCP Transport Parameters (should match server settings)
+   kcp_data_shards = 10      # FEC data shards (0 to disable FEC)
+   kcp_parity_shards = 3     # FEC parity shards
+   kcp_crypt = "aes"         # Encryption: aes, tea, xor, none
+   kcp_mode = "fast"         # Mode: fast, normal, manual
+   kcp_mtu = 1350           # Maximum transmission unit
+   kcp_snd_wnd = 1024       # Send window size
+   kcp_rcv_wnd = 1024       # Receive window size
+   kcp_nodelay = 1          # NoDelay mode: 0=disable, 1=enable
+   kcp_interval = 10        # Update interval in milliseconds
+   kcp_resend = 2           # Fast resend mode
+   kcp_no_congestion = 1    # Disable congestion control: 0=enable, 1=disable
+   ```
+
+   **KCP Features:**
+   - Fast and reliable ARQ protocol optimized for low latency
+   - Built-in encryption support (AES, TEA, XOR) with separate encryption tokens
+   - Dual token system: authentication (`token`) and encryption (`kcp_token`)
+   - Forward Error Correction (FEC) for improved reliability
+   - Ideal for gaming and real-time applications
+   - Higher bandwidth usage compared to TCP but lower latency
 
    ```
    

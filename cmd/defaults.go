@@ -23,6 +23,19 @@ const ( // Default values
 	defaultMaxStreamBuffer  = 65536   // 256KB
 	defaultSnifferLog       = "backhaul.json"
 	defaultMuxCon           = 8
+	// KCP defaults
+	defaultKcpToken        = "kcp_encryption_key_32_bytes_long" // 32 bytes for AES
+	defaultKcpDataShards   = 10
+	defaultKcpParityShards = 3
+	defaultKcpCrypt        = "aes"
+	defaultKcpMode         = "fast"
+	defaultKcpMTU          = 1350
+	defaultKcpSndWnd       = 1024
+	defaultKcpRcvWnd       = 1024
+	defaultKcpNoDelay      = 1
+	defaultKcpInterval     = 10
+	defaultKcpResend       = 2
+	defaultKcpNoCongestion = 1
 )
 
 func applyDefaults(cfg *config.Config) {
@@ -128,5 +141,79 @@ func applyDefaults(cfg *config.Config) {
 	// Mux concurrancy
 	if cfg.Server.MuxCon < 1 {
 		cfg.Server.MuxCon = defaultMuxCon
+	}
+
+	// KCP parameters
+	if cfg.Server.KcpToken == "" {
+		cfg.Server.KcpToken = defaultKcpToken
+	}
+	if cfg.Client.KcpToken == "" {
+		cfg.Client.KcpToken = defaultKcpToken
+	}
+	if cfg.Server.KcpDataShards <= 0 {
+		cfg.Server.KcpDataShards = defaultKcpDataShards
+	}
+	if cfg.Client.KcpDataShards <= 0 {
+		cfg.Client.KcpDataShards = defaultKcpDataShards
+	}
+	if cfg.Server.KcpParityShards <= 0 {
+		cfg.Server.KcpParityShards = defaultKcpParityShards
+	}
+	if cfg.Client.KcpParityShards <= 0 {
+		cfg.Client.KcpParityShards = defaultKcpParityShards
+	}
+	if cfg.Server.KcpCrypt == "" {
+		cfg.Server.KcpCrypt = defaultKcpCrypt
+	}
+	if cfg.Client.KcpCrypt == "" {
+		cfg.Client.KcpCrypt = defaultKcpCrypt
+	}
+	if cfg.Server.KcpMode == "" {
+		cfg.Server.KcpMode = defaultKcpMode
+	}
+	if cfg.Client.KcpMode == "" {
+		cfg.Client.KcpMode = defaultKcpMode
+	}
+	if cfg.Server.KcpMTU <= 0 {
+		cfg.Server.KcpMTU = defaultKcpMTU
+	}
+	if cfg.Client.KcpMTU <= 0 {
+		cfg.Client.KcpMTU = defaultKcpMTU
+	}
+	if cfg.Server.KcpSndWnd <= 0 {
+		cfg.Server.KcpSndWnd = defaultKcpSndWnd
+	}
+	if cfg.Client.KcpSndWnd <= 0 {
+		cfg.Client.KcpSndWnd = defaultKcpSndWnd
+	}
+	if cfg.Server.KcpRcvWnd <= 0 {
+		cfg.Server.KcpRcvWnd = defaultKcpRcvWnd
+	}
+	if cfg.Client.KcpRcvWnd <= 0 {
+		cfg.Client.KcpRcvWnd = defaultKcpRcvWnd
+	}
+	if cfg.Server.KcpNoDelay < 0 {
+		cfg.Server.KcpNoDelay = defaultKcpNoDelay
+	}
+	if cfg.Client.KcpNoDelay < 0 {
+		cfg.Client.KcpNoDelay = defaultKcpNoDelay
+	}
+	if cfg.Server.KcpInterval <= 0 {
+		cfg.Server.KcpInterval = defaultKcpInterval
+	}
+	if cfg.Client.KcpInterval <= 0 {
+		cfg.Client.KcpInterval = defaultKcpInterval
+	}
+	if cfg.Server.KcpResend < 0 {
+		cfg.Server.KcpResend = defaultKcpResend
+	}
+	if cfg.Client.KcpResend < 0 {
+		cfg.Client.KcpResend = defaultKcpResend
+	}
+	if cfg.Server.KcpNoCongestion < 0 {
+		cfg.Server.KcpNoCongestion = defaultKcpNoCongestion
+	}
+	if cfg.Client.KcpNoCongestion < 0 {
+		cfg.Client.KcpNoCongestion = defaultKcpNoCongestion
 	}
 }

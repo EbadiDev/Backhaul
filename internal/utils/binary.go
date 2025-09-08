@@ -81,9 +81,9 @@ func SendBinaryTransportString(conn interface{}, message string, transport byte)
 	buf := make([]byte, headerSize+len(message))
 
 	// Encode the length of the message as a big-endian 2-byte unsigned integer
-	binary.BigEndian.PutUint16(buf[:headerSize], uint16(len(message)))
+	binary.BigEndian.PutUint16(buf[:2], uint16(len(message)))
 
-	// encode the transport tyope
+	// encode the transport type
 	buf[2] = transport
 
 	// Copy the message into the buffer after the length

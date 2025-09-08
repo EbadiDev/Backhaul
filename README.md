@@ -311,7 +311,7 @@ To start using the solution, you'll need to configure both server and client com
    token = "12345678901234567890123456789012"
    # KCP encryption token (separate from auth token for security)
    # Generate with: head -c 32 /dev/urandom | base64 | head -c 32  
-   kcp_token = "kcp_encrypt_key_32_bytes_for_aes!"
+   kcp_token = "kcp_encrypt_key_32_bytes_for_aes"
    heartbeat = 30 
    channel_size = 2048
    sniffer = false 
@@ -343,7 +343,7 @@ To start using the solution, you'll need to configure both server and client com
    token = "12345678901234567890123456789012"
    # KCP encryption token (must match server kcp_token)
    # Generate with: head -c 32 /dev/urandom | base64 | head -c 32
-   kcp_token = "kcp_encrypt_key_32_bytes_for_aes!"
+   kcp_token = "kcp_encrypt_key_32_bytes_for_aes"
    connection_pool = 8
    aggressive_pool = false
    retry_interval = 3

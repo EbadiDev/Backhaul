@@ -24,7 +24,7 @@ const ( // Default values
 	defaultSnifferLog       = "backhaul.json"
 	defaultMuxCon           = 8
 	// KCP defaults
-	defaultKcpToken        = "kcp_encryption_key_32_bytes_long" // 32 bytes for AES
+	defaultKcpToken        = "kcp_encrypt_key_32_bytes_for_aes" // 32 bytes for AES
 	defaultKcpDataShards   = 10
 	defaultKcpParityShards = 3
 	defaultKcpCrypt        = "aes"
